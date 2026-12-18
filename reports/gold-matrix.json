@@ -1,0 +1,673 @@
+{
+  "generated_at": "2026-12-14T23:45:14.351Z",
+  "data_isolation": {
+    "accuracy": "tests/gold/gold-cases.json（唯一准确率数据源）",
+    "throughput": "tests/stress/dual-site-synthetic.json（只测吞吐，不判准确率）",
+    "baseline": "tests/baseline/（公开字段与规则基准，不参与本次准确率）"
+  },
+  "thresholds": {
+    "precision": 0.9,
+    "recall": 0.85,
+    "rejectionRate": 0.15
+  },
+  "metrics": {
+    "precision": 1,
+    "recall": 1,
+    "rejectionRate": 0.15,
+    "accuracy": 1,
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  "confusion_matrix": {
+    "diff": {
+      "diff": 17,
+      "same": 0,
+      "needs_manual": 0
+    },
+    "same": {
+      "diff": 0,
+      "same": 34,
+      "needs_manual": 0
+    },
+    "needs_manual": {
+      "diff": 0,
+      "same": 0,
+      "needs_manual": 9
+    }
+  },
+  "throughput": {
+    "pairs": 6000,
+    "rows": 10990,
+    "runs": 3,
+    "samples_ms": [
+      18.68,
+      8.01,
+      6.88
+    ],
+    "median_ms": 8.01,
+    "diff_count": 4991,
+    "rows_per_second": 1371421
+  },
+  "baseline_comparison": {
+    "source": "spec.md 人工 Excel 对拍基线：两人 6 小时量级（一轮全量对拍）",
+    "manual_person_hours": 12,
+    "manual_elapsed_seconds": 21600,
+    "gold_cases": 60,
+    "gold_manual_seconds_per_case": 360,
+    "gold_product_elapsed_ms": 0.2,
+    "gold_speedup": 1800747,
+    "stress_product_median_ms": 8.01,
+    "stress_speedup": 2696629,
+    "conditions": [
+      "Node 22.23.4 / darwin arm64",
+      "规则集 v2024-1，无模型调用、无网络请求",
+      "压力集 6000 对合成配置（只测吞吐，不参与准确率）",
+      "吞吐取 3 次中位数"
+    ]
+  },
+  "misclassified": [],
+  "per_case": [
+    {
+      "case_id": "G-001",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R1｜医保办发〔2021〕34号｜193项字段版｜主站L11/灾备站L12",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-002",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R0-VERSION",
+      "predicted_basis": "R0-VERSION｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VERSION｜经验推断｜版本号不一致｜两侧依据行",
+      "reason": "同名配置项版本号不一致"
+    },
+    {
+      "case_id": "G-003",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R3",
+      "predicted_basis": "R3｜苏医保办发〔2021〕38号｜取消了选填项，清单全表均为必填项",
+      "expected_basis": "R3｜苏医保办发〔2021〕38号｜全表必填｜主站取值为空",
+      "reason": "清单全表必填，取值为空判差异"
+    },
+    {
+      "case_id": "G-004",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜两侧一致｜无差异",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-005",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R4｜医保发〔2019〕55号｜编码一致｜无差异",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-006",
+      "expected": "needs_manual",
+      "predicted": "needs_manual",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜变更说明回填｜故意不同待人工归类",
+      "reason": "变更说明显式依据：灾备站按院区口径独立设置，故意不同待人工归类"
+    },
+    {
+      "case_id": "G-007",
+      "expected": "needs_manual",
+      "predicted": "needs_manual",
+      "correct": true,
+      "rule_id": "R0-MISSING",
+      "predicted_basis": "R0-MISSING｜经验推断｜条款未冻结",
+      "expected_basis": "R0-MISSING｜同键多候选｜拒绝自动配对待人工重锚",
+      "reason": "同键多候选，拒绝自动配对待人工重锚"
+    },
+    {
+      "case_id": "G-008",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R2｜苏医保办发〔2021〕38号｜费用分类口径｜两侧字段错位",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-009",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R4｜医保发〔2019〕55号｜手术操作代码计数一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-010",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R3｜全表必填｜必填项两侧均有值",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-011",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜经验推断｜生效日期不一致",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-012",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R2｜勾稽复算｜两侧均为零且自身平",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-013",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R2｜苏医保办发〔2021〕38号｜支付口径一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-014",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R4｜编码章节归属一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-015",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜经验推断｜甲乙类口径不一致",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-016",
+      "expected": "needs_manual",
+      "predicted": "needs_manual",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜变更说明回填｜故意不同待归类",
+      "reason": "变更说明显式依据：历史沿革保留，故意不同待人工归类"
+    },
+    {
+      "case_id": "G-017",
+      "expected": "needs_manual",
+      "predicted": "needs_manual",
+      "correct": true,
+      "rule_id": "R0-MISSING",
+      "predicted_basis": "R0-MISSING｜经验推断｜条款未冻结",
+      "expected_basis": "R0-MISSING｜同键多候选｜待人工重锚",
+      "reason": "同键多候选，拒绝自动配对待人工重锚"
+    },
+    {
+      "case_id": "G-018",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R1｜住院医疗类型一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-019",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜GBK生僻字两侧一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-020",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜GB18030四字节字两侧一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-021",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜经验推断｜数值不一致",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-022",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R3｜全表必填均满足",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-023",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜两侧完全一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-024",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R3｜两侧均为空项且口径一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-025",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜经验推断｜流水号口径不一致",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-026",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R4｜编码位义一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-027",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R6",
+      "predicted_basis": "R6｜源代码规则｜rehomeAgentConnectorsForRecipient",
+      "expected_basis": "R6｜凭据不随配置转移｜两侧凭据指纹相同",
+      "reason": "两侧凭据指纹相同，凭据疑似随配置迁移"
+    },
+    {
+      "case_id": "G-028",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R6",
+      "predicted_basis": "R6｜源代码规则｜rehomeAgentConnectorsForRecipient",
+      "expected_basis": "R6｜凭据不随配置转移｜指纹各自独立",
+      "reason": "两侧凭据指纹不同，符合凭据独立要求"
+    },
+    {
+      "case_id": "G-029",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R5",
+      "predicted_basis": "R5｜国家医疗保障局令第2号｜实现与医保信息系统有效对接",
+      "expected_basis": "R5｜国家医疗保障局令第2号｜上报接口地址口径不一致",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-030",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R5",
+      "predicted_basis": "R5｜国家医疗保障局令第2号｜实现与医保信息系统有效对接",
+      "expected_basis": "R5｜报文版本一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-031",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R5",
+      "predicted_basis": "R5｜国家医疗保障局令第2号｜实现与医保信息系统有效对接",
+      "expected_basis": "R5｜国家医疗保障局令第2号｜白名单口径不一致",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-032",
+      "expected": "needs_manual",
+      "predicted": "needs_manual",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R6｜变更说明回填｜故意不同待归类",
+      "reason": "变更说明显式依据：灾备站独立授权，按院区隔离，故意不同待人工归类"
+    },
+    {
+      "case_id": "G-033",
+      "expected": "needs_manual",
+      "predicted": "needs_manual",
+      "correct": true,
+      "rule_id": "R0-MISSING",
+      "predicted_basis": "R0-MISSING｜经验推断｜条款未冻结",
+      "expected_basis": "R5｜同键多候选｜待人工重锚",
+      "reason": "同键多候选，拒绝自动配对待人工重锚"
+    },
+    {
+      "case_id": "G-034",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R5",
+      "predicted_basis": "R5｜国家医疗保障局令第2号｜实现与医保信息系统有效对接",
+      "expected_basis": "R5｜授权方向一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-035",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R5",
+      "predicted_basis": "R5｜国家医疗保障局令第2号｜实现与医保信息系统有效对接",
+      "expected_basis": "R6｜服务账号名一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-036",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R5",
+      "predicted_basis": "R5｜国家医疗保障局令第2号｜实现与医保信息系统有效对接",
+      "expected_basis": "R6｜机构编码+系统+账号名键｜账号绑定不一致",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-037",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R5",
+      "predicted_basis": "R5｜国家医疗保障局令第2号｜实现与医保信息系统有效对接",
+      "expected_basis": "R6｜授权保留策略一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-038",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R5",
+      "predicted_basis": "R5｜国家医疗保障局令第2号｜实现与医保信息系统有效对接",
+      "expected_basis": "R5｜国家医疗保障局令第2号｜凭据位齐套缺项",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-039",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R5",
+      "predicted_basis": "R5｜国家医疗保障局令第2号｜实现与医保信息系统有效对接",
+      "expected_basis": "R5｜四项齐套性两侧均满足",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-040",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R5",
+      "predicted_basis": "R5｜国家医疗保障局令第2号｜实现与医保信息系统有效对接",
+      "expected_basis": "R5｜四项存在性一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-041",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜经验推断｜跑批时刻不一致",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-042",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜调度周期一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-043",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜经验推断｜订阅主题不一致",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-044",
+      "expected": "needs_manual",
+      "predicted": "needs_manual",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜变更说明回填｜故意不同待归类",
+      "reason": "变更说明显式依据：灾备站演练期间暂停，恢复后回归，故意不同待人工归类"
+    },
+    {
+      "case_id": "G-045",
+      "expected": "needs_manual",
+      "predicted": "needs_manual",
+      "correct": true,
+      "rule_id": "R0-MISSING",
+      "predicted_basis": "R0-MISSING｜经验推断｜条款未冻结",
+      "expected_basis": "R0-MISSING｜同键多候选｜待人工重锚",
+      "reason": "同键多候选，拒绝自动配对待人工重锚"
+    },
+    {
+      "case_id": "G-046",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜重试次数一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-047",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜调度时刻一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-048",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜超时阈值一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-049",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜经验推断｜开关状态不一致",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-050",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜订阅一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-051",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜归档天数一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-052",
+      "expected": "needs_manual",
+      "predicted": "needs_manual",
+      "correct": true,
+      "rule_id": "R0-MISSING",
+      "predicted_basis": "R0-MISSING｜经验推断｜条款未冻结",
+      "expected_basis": "R0-MISSING｜同键多候选｜待人工重锚",
+      "reason": "同键多候选，拒绝自动配对待人工重锚"
+    },
+    {
+      "case_id": "G-053",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜心跳间隔一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-054",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜调度表达式一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-055",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R5",
+      "predicted_basis": "R5｜国家医疗保障局令第2号｜实现与医保信息系统有效对接",
+      "expected_basis": "R5｜凭据轮换周期一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-056",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R2｜勾稽自身平且两侧相等",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-057",
+      "expected": "diff",
+      "predicted": "diff",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R2｜苏医保办发〔2021〕38号｜个人负担勾稽口径不一致",
+      "reason": "同名配置项取值不一致"
+    },
+    {
+      "case_id": "G-058",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R1｜清单版本标识一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-059",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R5",
+      "predicted_basis": "R5｜国家医疗保障局令第2号｜实现与医保信息系统有效对接",
+      "expected_basis": "R5｜协议版本一致",
+      "reason": "两侧取值与版本一致"
+    },
+    {
+      "case_id": "G-060",
+      "expected": "same",
+      "predicted": "same",
+      "correct": true,
+      "rule_id": "R0-VALUE",
+      "predicted_basis": "R0-VALUE｜经验推断｜条款未冻结",
+      "expected_basis": "R0-VALUE｜订阅推送方式一致",
+      "reason": "两侧取值与版本一致"
+    }
+  ]
+}

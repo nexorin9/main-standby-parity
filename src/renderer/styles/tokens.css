@@ -1,0 +1,233 @@
+/* ============================================================================
+ * 主备配置对照系统 · 设计令牌（唯一色值 / 字号 / 间距真源）
+ * ---------------------------------------------------------------------------
+ * 硬约束：uis/UI_BASELINE.md
+ *   1. 令牌先行 —— 本文件之外不得出现裸色值、裸字号、裸间距。
+ *      允许的例外只有 0、1px（hairline）、100%。
+ *   2. 一屏一个主角 —— 主屏主角是差异清单，其他区块一律降级。
+ *   3. 七态齐备 —— 默认 / 悬停 / 按下 / 焦点可见 / 禁用 / 加载 / 空与错。
+ *
+ * 改写说明与逐项理由见 docs/DESIGN.md。
+ * ========================================================================= */
+
+:root {
+  /* ---------- 品牌主色：机构深青 ---------- */
+  /* 只用于主按钮、选中态、关键数据。禁止大面积铺主色背景。 */
+  --color-primary: #0f6e6e;
+  --color-primary-hover: #0c5c5c;
+  --color-primary-active: #094a4a;
+  --color-on-primary: #ffffff;
+  --color-primary-surface: #e6f1f1; /* 选中行 / 已确认标记的浅底 */
+  --color-primary-border: #9cc7c7;
+
+  /* ---------- 语义四色（状态专用，不得挪作装饰） ---------- */
+  --color-success: #2e7d32; /* 通过、已闭环 */
+  --color-success-ink: #1b5e20; /* 小字号文字用 */
+  --color-success-surface: #eaf5ec;
+
+  --color-warning: #b26a00; /* 待确认、临界 */
+  --color-warning-ink: #8a4f00; /* #b26a00 在白底仅 4.24:1，小字改用 ink */
+  --color-warning-surface: #fbf3e6;
+
+  --color-danger: #c62828; /* 违规、失败、必须处理 */
+  --color-danger-ink: #8e1f1f;
+  --color-danger-surface: #fbecea;
+
+  --color-info: #1565c0; /* 提示、说明 */
+  --color-info-ink: #0f4c99;
+  --color-info-surface: #eaf1fb;
+
+  /* ---------- 中性色层（先建中性层，再叠主色） ---------- */
+  --color-bg-page: #f7f8f8; /* 页面背景，比纯白柔和 */
+  --color-bg-card: #ffffff; /* 卡片背景，靠 hairline + 轻阴影分层 */
+  --color-bg-subtle: #f1f3f4; /* 表头 / 次级区块底 */
+  --color-bg-inset: #eceff1; /* 原文片段、依据行内联底 */
+  --color-border: #e3e7ea; /* 1px 分隔线 */
+  --color-border-strong: #cfd6da; /* 需与背景区分的边框 */
+
+  --color-text-primary: #1a1f24; /* 主文字，不用纯黑 */
+  --color-text-secondary: #5b6670; /* 说明、时间、来源 */
+  --color-text-placeholder: #98a2ac; /* 仅 placeholder 与禁用态 */
+  --color-text-inverse: #ffffff; /* 深底上的文字 */
+  --color-text-on-surface: #34404a; /* 浅色语义底上的文字 */
+
+  /* ---------- 焦点环 ---------- */
+  /* 与相邻色对比 ≥3:1（WCAG 1.4.11）；与页面底 5.68:1 */
+  --color-ring: #0f6e6e;
+  --ring-width: 0.125rem; /* 2px */
+  --ring-offset: 0.125rem; /* 2px */
+
+  /* ---------- 字体栈（中文系统字体，不联网加载） ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui,
+    sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New",
+    monospace;
+
+  /* ---------- 字号阶梯（基数 14，界面密度高于内容站） ---------- */
+  --text-2xs: 0.6875rem; /* 11px 辅助标记 / 单位 / 轴标签 */
+  --text-xs: 0.75rem; /* 12px 表头 / 标签 */
+  --text-sm: 0.8125rem; /* 13px 表格正文 / 紧凑列表 */
+  --text-base: 0.875rem; /* 14px 正文 / 表单 / 按钮 */
+  --text-lg: 1rem; /* 16px 区块标题 */
+  --text-xl: 1.25rem; /* 20px 页面内小节标题 */
+  --text-2xl: 1.625rem; /* 26px 页面主标题 */
+  --text-3xl: 2rem; /* 32px 概览数字 */
+
+  /* ---------- 行高 ---------- */
+  --leading-tight: 1.25; /* 标题 */
+  --leading-normal: 1.5; /* 正文 */
+  --leading-table: 1.35; /* 表格 */
+  --leading-figure: 1.1; /* 数字卡片 */
+
+  /* ---------- 字重（中文 700 以上会糊，只用三档） ---------- */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ---------- 间距：4 基数，8 主格 ---------- */
+  --space-1: 0.25rem; /* 4px  图标与文字 */
+  --space-2: 0.5rem; /* 8px  相邻控件 / 紧凑单元格 */
+  --space-3: 0.75rem; /* 12px 表单行内 */
+  --space-4: 1rem; /* 16px  卡片内边距 / 常规区块 */
+  --space-5: 1.25rem; /* 20px 宽松内边距 / 页面边距 */
+  --space-6: 1.5rem; /* 24px 区块之间 */
+  --space-8: 2rem; /* 32px 大区块之间 */
+  --space-10: 2.5rem; /* 40px 页面顶部留白 */
+
+  /* ---------- 圆角（按钮 6px 为基线） ---------- */
+  --radius-sm: 0.25rem; /* 4px  标签 / 小徽标 */
+  --radius-md: 0.375rem; /* 6px  按钮 / 输入框 */
+  --radius-lg: 0.5rem; /* 8px  卡片 */
+  --radius-xl: 0.75rem; /* 12px 弹窗 / 抽屉 */
+  --radius-dot: 50%; /* 状态圆点 */
+
+  /* ---------- 边框线宽 ---------- */
+  --border-width-hairline: 1px; /* 允许的裸值例外 */
+  --border-width-strong: 0.125rem; /* 2px */
+  --border-width-accent: 0.1875rem; /* 3px 差异行左侧语义色条 */
+
+  /* ---------- 阴影三级（卡片 / 浮层 / 模态） ---------- */
+  --shadow-card: 0 0.0625rem 0.125rem rgba(15, 23, 42, 0.04);
+  --shadow-raised: 0 0.125rem 0.5rem rgba(15, 23, 42, 0.08);
+  --shadow-overlay: 0 0.5rem 1.5rem rgba(15, 23, 42, 0.12);
+
+  /* ---------- 动效四档 ---------- */
+  --dur-1: 120ms; /* 按钮、开关、勾选 */
+  --dur-2: 180ms; /* 悬停、展开、tooltip */
+  --dur-3: 240ms; /* 面板、抽屉、弹窗 */
+  --dur-4: 320ms; /* 路由切换、视图过渡 */
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: ease-in-out;
+
+  /* ---------- 版式与数据密度 ---------- */
+  --layout-sidebar-width: 15rem; /* 240px 左侧栏 */
+  --layout-content-max: 80rem; /* 1280px 内容最大宽 */
+  --layout-drawer-width: 26rem; /* 416px 依据行抽屉 */
+  --layout-gutter: 1.5rem; /* 24px 页面左右留白 */
+  --row-height-compact: 2rem; /* 32px 紧凑行 */
+  --row-height-standard: 2.25rem; /* 36px 标准行 */
+  --row-height-clickable: 2.75rem; /* 44px 可点击行 */
+  --row-height-header: 2.5rem; /* 40px 表头 */
+
+  /* ---------- 骨架屏占位宽度 ---------- */
+  --skeleton-bar-width-xs: 4rem;
+  --skeleton-bar-width-sm: 6rem;
+  --skeleton-bar-width-md: 9rem;
+  --skeleton-bar-width-lg: 14rem;
+
+  /* ---------- 层级 ---------- */
+  --z-base: 0;
+  --z-sticky: 100; /* 粘性表头 */
+  --z-drawer: 200; /* 依据行抽屉 */
+  --z-modal: 300;
+  --z-toast: 400;
+}
+
+/* ============================================================================
+ * 深色模式：独立令牌，不靠反相（uis/UI_BASELINE.md §四）
+ * 浅色主色 #0f6e6e 在深底上只有 2.85:1（<3:1 非文本对比），
+ * 故深色下主色换成 #35a3a3：与卡片底 5.67:1，与页面底 6.11:1。
+ * ========================================================================= */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #35a3a3;
+    --color-primary-hover: #4bb3b3;
+    --color-primary-active: #6bc4c4;
+    --color-on-primary: #0f1417;
+    --color-primary-surface: #14302f;
+    --color-primary-border: #24514f;
+
+    --color-success: #52b788;
+    --color-success-ink: #7fd6a6;
+    --color-success-surface: #16301f;
+
+    --color-warning: #e0a33e;
+    --color-warning-ink: #f0bd6b;
+    --color-warning-surface: #33260f;
+
+    --color-danger: #f0776b;
+    --color-danger-ink: #f79c93;
+    --color-danger-surface: #35191a;
+
+    --color-info: #6ba6f0;
+    --color-info-ink: #9cc2f5;
+    --color-info-surface: #152437;
+
+    --color-bg-page: #0f1417;
+    --color-bg-card: #161c20;
+    --color-bg-subtle: #1e252a;
+    --color-bg-inset: #101619;
+    --color-border: #2a333a;
+    --color-border-strong: #3a464e;
+
+    --color-text-primary: #e6ecef;
+    --color-text-secondary: #a3b0b8;
+    --color-text-placeholder: #6e7c85;
+    --color-text-inverse: #0f1417;
+    --color-text-on-surface: #dbe4e8;
+
+    --color-ring: #35a3a3;
+
+    --shadow-card: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.5);
+    --shadow-raised: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.6);
+    --shadow-overlay: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* ============================================================================
+ * 基线层：焦点环、数字对齐、降级
+ * 这三条必须在令牌层就位，后续界面任务只写组件不写基础规则。
+ * ========================================================================= */
+
+:root {
+  color-scheme: light dark;
+}
+
+/* 焦点可见：禁止 outline:none 了事（WCAG 2.4.7）
+ * [data-state="focus"] 是同一套样式的「强制态」出口 ——
+ * 状态样例页要能把焦点态一次截下来，不能靠真的去按 Tab。 */
+:focus-visible,
+[data-state="focus"] {
+  outline: var(--ring-width) solid var(--color-ring);
+  outline-offset: var(--ring-offset);
+}
+
+/* 数值列等宽对齐：表格里的金额、条数、比率 */
+.numeric,
+td[data-numeric="true"],
+th[data-numeric="true"] {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* 动效降级：时长归零，只保留透明度变化 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+  }
+}

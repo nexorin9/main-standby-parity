@@ -1,0 +1,12 @@
+
+> main-standby-parity@0.1.0 export
+> node src/cli/export.ts --batch-ref B-20261215-17075176 --kind all
+
+(node:92255) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"level":"info","code":"I_EXPORT_WRITTEN","detail":"out/B-20261215-17075176/export-diffs.csv","dirname":"out/B-20261215-17075176"}
+{"level":"info","code":"I_EXPORT_WRITTEN","detail":"out/B-20261215-17075176/export-ticket.csv","dirname":"out/B-20261215-17075176"}
+{"level":"info","code":"I_EXPORT_WRITTEN","detail":"out/B-20261215-17075176/export-ticket.txt","dirname":"out/B-20261215-17075176"}
+{"level":"info","code":"I_EXPORT_WRITTEN","detail":"out/B-20261215-17075176/export-ticket.xlsx","dirname":"out/B-20261215-17075176"}
+{"level":"info","code":"I_EXPORT_WRITTEN","detail":"out/B-20261215-17075176/export-compare.csv","dirname":"out/B-20261215-17075176"}
+{"level":"info","code":"I_EXPORT_DONE","detail":"5 个文件已导出","files":["out/B-20261215-17075176/export-diffs.csv","out/B-20261215-17075176/export-ticket.csv","out/B-20261215-17075176/export-ticket.txt","out/B-20261215-17075176/export-ticket.xlsx","out/B-20261215-17075176/export-compare.csv"]}

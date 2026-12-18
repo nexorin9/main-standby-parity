@@ -1,0 +1,20 @@
+系统编码,系统名称,配置项路径,配置项名称,当前取值,版本号,生效时间,备注
+HIS-CORE,医院核心业务系统,order.entry.mode,医嘱开立方式,module_order,2024-1,2024-01-15,主备一致
+HIS-CORE,医院核心业务系统,fee.price.version,医疗服务价表版本,2024-1,2024-1,2024-01-15,价表版本随年度调整
+HIS-CORE,医院核心业务系统,prescription.audit.mode,处方审核时机,pre,2024-1,2024-01-15,
+HIS-CORE,医院核心业务系统,patient.id.source,患者主索引来源,his_mpi,2024-1,2024-01-15,
+HIS-CORE,医院核心业务系统,db.replica.password,库复制链路口令,main-replica-only-pw,2024-1,2024-01-15,灾备侧另有口令
+HIS-CORE,医院核心业务系统,settlement.his.adapter.url,结算前置机地址,http://10.20.30.11:8080/settle,2024-1,2024-01-15,两站点地址本就不同
+HIS-CORE,医院核心业务系统,disaster.drill.note,灾备切换演练说明,演练时间窗含生僻字𨭎,2024-1,2024-01-15,演练窗口按季度
+EMR-DOC,电子病历文档服务,template.count,病历模板数量,128,2024-1,2024-01-15,
+EMR-DOC,电子病历文档服务,archive.retention.years,病历归档保存年限,15,2024-1,2024-01-15,按电子病历应用水平分级评价要求设置
+EMR-DOC,电子病历文档服务,sign.cert.subject,电子签名证书主体,CN=emr-sign-service,2024-1,2024-01-15,两侧同一 CA 签发的服务证书
+INS-SETTLE,医保结算前置机,settle.field.count,结算清单数据指标项数,193,2024-1,2024-01-15,
+INS-SETTLE,医保结算前置机,settle.service.password,医保服务账号口令,drift-shared-pw,2024-1,2024-01-15,两站点沿用同一口令
+INS-SETTLE,医保结算前置机,settle.endpoint,医保上报接口地址,http://10.20.30.11:8080/settle,2024-1,2024-01-15,
+INS-SETTLE,医保结算前置机,settle.whitelist,医保上报白名单,10.20.30.0/24,2024-1,2024-01-15,
+INS-SETTLE,医保结算前置机,settle.notice.tpl,结算提示语模板,瀹水院区医保结算提示,2024-1,2024-01-15,模板含生僻字（GBK 可编码）
+LIS-AUTO,检验自动化流水线,analyzer.id,生化分析仪设备号,BC-6800-001,2024-1,2024-01-15,
+LIS-AUTO,检验自动化流水线,analyzer.host,生化分析仪主机,10.20.41.21,2024-1,2024-01-15,
+LIS-AUTO,检验自动化流水线,report.push.mode,报告推送方式,push,2024-1,2024-01-15,
+LIS-AUTO,检验自动化流水线,report.push.target,报告推送目标地址,,2024-1,2024-01-15,灾备侧未登记推送目标

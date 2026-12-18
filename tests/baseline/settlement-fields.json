@@ -1,0 +1,1375 @@
+{
+  "total": 193,
+  "sections": [
+    {
+      "section": "基本信息",
+      "count": 31
+    },
+    {
+      "section": "门诊慢特病诊疗信息",
+      "count": 6
+    },
+    {
+      "section": "住院诊疗信息",
+      "count": 58
+    },
+    {
+      "section": "医疗收费信息",
+      "count": 98
+    }
+  ],
+  "fields": [
+    {
+      "field_id": "F-001",
+      "section": "基本信息",
+      "index_in_section": 1,
+      "name": "清单流水号",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-002",
+      "section": "基本信息",
+      "index_in_section": 2,
+      "name": "机构名称",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-003",
+      "section": "基本信息",
+      "index_in_section": 3,
+      "name": "机构代码",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-004",
+      "section": "基本信息",
+      "index_in_section": 4,
+      "name": "医保结算等级",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-005",
+      "section": "基本信息",
+      "index_in_section": 5,
+      "name": "医保类型",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-006",
+      "section": "基本信息",
+      "index_in_section": 6,
+      "name": "姓名",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-007",
+      "section": "基本信息",
+      "index_in_section": 7,
+      "name": "性别",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-008",
+      "section": "基本信息",
+      "index_in_section": 8,
+      "name": "出生日期",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-009",
+      "section": "基本信息",
+      "index_in_section": 9,
+      "name": "年龄",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-010",
+      "section": "基本信息",
+      "index_in_section": 10,
+      "name": "民族",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-011",
+      "section": "基本信息",
+      "index_in_section": 11,
+      "name": "证件类别",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-012",
+      "section": "基本信息",
+      "index_in_section": 12,
+      "name": "证件号码",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-013",
+      "section": "基本信息",
+      "index_in_section": 13,
+      "name": "职业",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-014",
+      "section": "基本信息",
+      "index_in_section": 14,
+      "name": "住址",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-015",
+      "section": "基本信息",
+      "index_in_section": 15,
+      "name": "联系人",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-016",
+      "section": "基本信息",
+      "index_in_section": 16,
+      "name": "参保地",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-017",
+      "section": "基本信息",
+      "index_in_section": 17,
+      "name": "特殊人员类型",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-018",
+      "section": "基本信息",
+      "index_in_section": 18,
+      "name": "新生儿入院类型",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-019",
+      "section": "基本信息",
+      "index_in_section": 19,
+      "name": "出生体重",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-020",
+      "section": "基本信息",
+      "index_in_section": 20,
+      "name": "入院体重",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-021",
+      "section": "基本信息",
+      "index_in_section": 21,
+      "name": "基本信息字段21",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-022",
+      "section": "基本信息",
+      "index_in_section": 22,
+      "name": "基本信息字段22",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-023",
+      "section": "基本信息",
+      "index_in_section": 23,
+      "name": "基本信息字段23",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-024",
+      "section": "基本信息",
+      "index_in_section": 24,
+      "name": "基本信息字段24",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-025",
+      "section": "基本信息",
+      "index_in_section": 25,
+      "name": "基本信息字段25",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-026",
+      "section": "基本信息",
+      "index_in_section": 26,
+      "name": "基本信息字段26",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-027",
+      "section": "基本信息",
+      "index_in_section": 27,
+      "name": "基本信息字段27",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-028",
+      "section": "基本信息",
+      "index_in_section": 28,
+      "name": "基本信息字段28",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-029",
+      "section": "基本信息",
+      "index_in_section": 29,
+      "name": "基本信息字段29",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-030",
+      "section": "基本信息",
+      "index_in_section": 30,
+      "name": "基本信息字段30",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-031",
+      "section": "基本信息",
+      "index_in_section": 31,
+      "name": "基本信息字段31",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-032",
+      "section": "门诊慢特病诊疗信息",
+      "index_in_section": 1,
+      "name": "诊断科别",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-033",
+      "section": "门诊慢特病诊疗信息",
+      "index_in_section": 2,
+      "name": "就诊日期",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-034",
+      "section": "门诊慢特病诊疗信息",
+      "index_in_section": 3,
+      "name": "诊断名称",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-035",
+      "section": "门诊慢特病诊疗信息",
+      "index_in_section": 4,
+      "name": "诊断代码",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-036",
+      "section": "门诊慢特病诊疗信息",
+      "index_in_section": 5,
+      "name": "手术及操作名称",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-037",
+      "section": "门诊慢特病诊疗信息",
+      "index_in_section": 6,
+      "name": "手术及操作代码",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-038",
+      "section": "住院诊疗信息",
+      "index_in_section": 1,
+      "name": "住院医疗类型",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-039",
+      "section": "住院诊疗信息",
+      "index_in_section": 2,
+      "name": "入院途径",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-040",
+      "section": "住院诊疗信息",
+      "index_in_section": 3,
+      "name": "治疗类别",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-041",
+      "section": "住院诊疗信息",
+      "index_in_section": 4,
+      "name": "入院时间",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-042",
+      "section": "住院诊疗信息",
+      "index_in_section": 5,
+      "name": "出院时间",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-043",
+      "section": "住院诊疗信息",
+      "index_in_section": 6,
+      "name": "科别",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-044",
+      "section": "住院诊疗信息",
+      "index_in_section": 7,
+      "name": "转科科别",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-045",
+      "section": "住院诊疗信息",
+      "index_in_section": 8,
+      "name": "实际住院天数",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-046",
+      "section": "住院诊疗信息",
+      "index_in_section": 9,
+      "name": "门诊诊断名称",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-047",
+      "section": "住院诊疗信息",
+      "index_in_section": 10,
+      "name": "门诊诊断代码",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-048",
+      "section": "住院诊疗信息",
+      "index_in_section": 11,
+      "name": "主要诊断",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-049",
+      "section": "住院诊疗信息",
+      "index_in_section": 12,
+      "name": "主要诊断代码",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-050",
+      "section": "住院诊疗信息",
+      "index_in_section": 13,
+      "name": "其他诊断",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-051",
+      "section": "住院诊疗信息",
+      "index_in_section": 14,
+      "name": "诊断代码计数",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-052",
+      "section": "住院诊疗信息",
+      "index_in_section": 15,
+      "name": "主要手术操作",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-053",
+      "section": "住院诊疗信息",
+      "index_in_section": 16,
+      "name": "主要手术操作代码",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-054",
+      "section": "住院诊疗信息",
+      "index_in_section": 17,
+      "name": "手术操作日期",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-055",
+      "section": "住院诊疗信息",
+      "index_in_section": 18,
+      "name": "麻醉方式",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-056",
+      "section": "住院诊疗信息",
+      "index_in_section": 19,
+      "name": "术者姓名",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-057",
+      "section": "住院诊疗信息",
+      "index_in_section": 20,
+      "name": "离院方式",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-058",
+      "section": "住院诊疗信息",
+      "index_in_section": 21,
+      "name": "拟接收机构名称",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-059",
+      "section": "住院诊疗信息",
+      "index_in_section": 22,
+      "name": "拟接收机构代码",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-060",
+      "section": "住院诊疗信息",
+      "index_in_section": 23,
+      "name": "呼吸机使用时间",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-061",
+      "section": "住院诊疗信息",
+      "index_in_section": 24,
+      "name": "重症监护病房类型",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-062",
+      "section": "住院诊疗信息",
+      "index_in_section": 25,
+      "name": "住院诊疗信息字段25",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-063",
+      "section": "住院诊疗信息",
+      "index_in_section": 26,
+      "name": "住院诊疗信息字段26",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-064",
+      "section": "住院诊疗信息",
+      "index_in_section": 27,
+      "name": "住院诊疗信息字段27",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-065",
+      "section": "住院诊疗信息",
+      "index_in_section": 28,
+      "name": "住院诊疗信息字段28",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-066",
+      "section": "住院诊疗信息",
+      "index_in_section": 29,
+      "name": "住院诊疗信息字段29",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-067",
+      "section": "住院诊疗信息",
+      "index_in_section": 30,
+      "name": "住院诊疗信息字段30",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-068",
+      "section": "住院诊疗信息",
+      "index_in_section": 31,
+      "name": "住院诊疗信息字段31",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-069",
+      "section": "住院诊疗信息",
+      "index_in_section": 32,
+      "name": "住院诊疗信息字段32",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-070",
+      "section": "住院诊疗信息",
+      "index_in_section": 33,
+      "name": "住院诊疗信息字段33",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-071",
+      "section": "住院诊疗信息",
+      "index_in_section": 34,
+      "name": "住院诊疗信息字段34",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-072",
+      "section": "住院诊疗信息",
+      "index_in_section": 35,
+      "name": "住院诊疗信息字段35",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-073",
+      "section": "住院诊疗信息",
+      "index_in_section": 36,
+      "name": "住院诊疗信息字段36",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-074",
+      "section": "住院诊疗信息",
+      "index_in_section": 37,
+      "name": "住院诊疗信息字段37",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-075",
+      "section": "住院诊疗信息",
+      "index_in_section": 38,
+      "name": "住院诊疗信息字段38",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-076",
+      "section": "住院诊疗信息",
+      "index_in_section": 39,
+      "name": "住院诊疗信息字段39",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-077",
+      "section": "住院诊疗信息",
+      "index_in_section": 40,
+      "name": "住院诊疗信息字段40",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-078",
+      "section": "住院诊疗信息",
+      "index_in_section": 41,
+      "name": "住院诊疗信息字段41",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-079",
+      "section": "住院诊疗信息",
+      "index_in_section": 42,
+      "name": "住院诊疗信息字段42",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-080",
+      "section": "住院诊疗信息",
+      "index_in_section": 43,
+      "name": "住院诊疗信息字段43",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-081",
+      "section": "住院诊疗信息",
+      "index_in_section": 44,
+      "name": "住院诊疗信息字段44",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-082",
+      "section": "住院诊疗信息",
+      "index_in_section": 45,
+      "name": "住院诊疗信息字段45",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-083",
+      "section": "住院诊疗信息",
+      "index_in_section": 46,
+      "name": "住院诊疗信息字段46",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-084",
+      "section": "住院诊疗信息",
+      "index_in_section": 47,
+      "name": "住院诊疗信息字段47",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-085",
+      "section": "住院诊疗信息",
+      "index_in_section": 48,
+      "name": "住院诊疗信息字段48",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-086",
+      "section": "住院诊疗信息",
+      "index_in_section": 49,
+      "name": "住院诊疗信息字段49",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-087",
+      "section": "住院诊疗信息",
+      "index_in_section": 50,
+      "name": "住院诊疗信息字段50",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-088",
+      "section": "住院诊疗信息",
+      "index_in_section": 51,
+      "name": "住院诊疗信息字段51",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-089",
+      "section": "住院诊疗信息",
+      "index_in_section": 52,
+      "name": "住院诊疗信息字段52",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-090",
+      "section": "住院诊疗信息",
+      "index_in_section": 53,
+      "name": "住院诊疗信息字段53",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-091",
+      "section": "住院诊疗信息",
+      "index_in_section": 54,
+      "name": "住院诊疗信息字段54",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-092",
+      "section": "住院诊疗信息",
+      "index_in_section": 55,
+      "name": "住院诊疗信息字段55",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-093",
+      "section": "住院诊疗信息",
+      "index_in_section": 56,
+      "name": "住院诊疗信息字段56",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-094",
+      "section": "住院诊疗信息",
+      "index_in_section": 57,
+      "name": "住院诊疗信息字段57",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-095",
+      "section": "住院诊疗信息",
+      "index_in_section": 58,
+      "name": "住院诊疗信息字段58",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-096",
+      "section": "医疗收费信息",
+      "index_in_section": 1,
+      "name": "结算期间",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-097",
+      "section": "医疗收费信息",
+      "index_in_section": 2,
+      "name": "金额合计",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-098",
+      "section": "医疗收费信息",
+      "index_in_section": 3,
+      "name": "医保统筹基金支付",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-099",
+      "section": "医疗收费信息",
+      "index_in_section": 4,
+      "name": "补充医疗保险支付",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-100",
+      "section": "医疗收费信息",
+      "index_in_section": 5,
+      "name": "医疗救助支付",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-101",
+      "section": "医疗收费信息",
+      "index_in_section": 6,
+      "name": "个人负担",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-102",
+      "section": "医疗收费信息",
+      "index_in_section": 7,
+      "name": "其他支付",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-103",
+      "section": "医疗收费信息",
+      "index_in_section": 8,
+      "name": "个人支付",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-104",
+      "section": "医疗收费信息",
+      "index_in_section": 9,
+      "name": "床位费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-105",
+      "section": "医疗收费信息",
+      "index_in_section": 10,
+      "name": "诊察费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-106",
+      "section": "医疗收费信息",
+      "index_in_section": 11,
+      "name": "检查费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-107",
+      "section": "医疗收费信息",
+      "index_in_section": 12,
+      "name": "化验费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-108",
+      "section": "医疗收费信息",
+      "index_in_section": 13,
+      "name": "治疗费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-109",
+      "section": "医疗收费信息",
+      "index_in_section": 14,
+      "name": "手术费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-110",
+      "section": "医疗收费信息",
+      "index_in_section": 15,
+      "name": "护理费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-111",
+      "section": "医疗收费信息",
+      "index_in_section": 16,
+      "name": "卫生材料费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-112",
+      "section": "医疗收费信息",
+      "index_in_section": 17,
+      "name": "西药费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-113",
+      "section": "医疗收费信息",
+      "index_in_section": 18,
+      "name": "中药饮片费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-114",
+      "section": "医疗收费信息",
+      "index_in_section": 19,
+      "name": "中成药费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-115",
+      "section": "医疗收费信息",
+      "index_in_section": 20,
+      "name": "一般诊疗费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-116",
+      "section": "医疗收费信息",
+      "index_in_section": 21,
+      "name": "挂号费",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-117",
+      "section": "医疗收费信息",
+      "index_in_section": 22,
+      "name": "其他费用",
+      "name_source": "archived_doc"
+    },
+    {
+      "field_id": "F-118",
+      "section": "医疗收费信息",
+      "index_in_section": 23,
+      "name": "医疗收费信息字段23",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-119",
+      "section": "医疗收费信息",
+      "index_in_section": 24,
+      "name": "医疗收费信息字段24",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-120",
+      "section": "医疗收费信息",
+      "index_in_section": 25,
+      "name": "医疗收费信息字段25",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-121",
+      "section": "医疗收费信息",
+      "index_in_section": 26,
+      "name": "医疗收费信息字段26",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-122",
+      "section": "医疗收费信息",
+      "index_in_section": 27,
+      "name": "医疗收费信息字段27",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-123",
+      "section": "医疗收费信息",
+      "index_in_section": 28,
+      "name": "医疗收费信息字段28",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-124",
+      "section": "医疗收费信息",
+      "index_in_section": 29,
+      "name": "医疗收费信息字段29",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-125",
+      "section": "医疗收费信息",
+      "index_in_section": 30,
+      "name": "医疗收费信息字段30",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-126",
+      "section": "医疗收费信息",
+      "index_in_section": 31,
+      "name": "医疗收费信息字段31",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-127",
+      "section": "医疗收费信息",
+      "index_in_section": 32,
+      "name": "医疗收费信息字段32",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-128",
+      "section": "医疗收费信息",
+      "index_in_section": 33,
+      "name": "医疗收费信息字段33",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-129",
+      "section": "医疗收费信息",
+      "index_in_section": 34,
+      "name": "医疗收费信息字段34",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-130",
+      "section": "医疗收费信息",
+      "index_in_section": 35,
+      "name": "医疗收费信息字段35",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-131",
+      "section": "医疗收费信息",
+      "index_in_section": 36,
+      "name": "医疗收费信息字段36",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-132",
+      "section": "医疗收费信息",
+      "index_in_section": 37,
+      "name": "医疗收费信息字段37",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-133",
+      "section": "医疗收费信息",
+      "index_in_section": 38,
+      "name": "医疗收费信息字段38",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-134",
+      "section": "医疗收费信息",
+      "index_in_section": 39,
+      "name": "医疗收费信息字段39",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-135",
+      "section": "医疗收费信息",
+      "index_in_section": 40,
+      "name": "医疗收费信息字段40",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-136",
+      "section": "医疗收费信息",
+      "index_in_section": 41,
+      "name": "医疗收费信息字段41",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-137",
+      "section": "医疗收费信息",
+      "index_in_section": 42,
+      "name": "医疗收费信息字段42",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-138",
+      "section": "医疗收费信息",
+      "index_in_section": 43,
+      "name": "医疗收费信息字段43",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-139",
+      "section": "医疗收费信息",
+      "index_in_section": 44,
+      "name": "医疗收费信息字段44",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-140",
+      "section": "医疗收费信息",
+      "index_in_section": 45,
+      "name": "医疗收费信息字段45",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-141",
+      "section": "医疗收费信息",
+      "index_in_section": 46,
+      "name": "医疗收费信息字段46",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-142",
+      "section": "医疗收费信息",
+      "index_in_section": 47,
+      "name": "医疗收费信息字段47",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-143",
+      "section": "医疗收费信息",
+      "index_in_section": 48,
+      "name": "医疗收费信息字段48",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-144",
+      "section": "医疗收费信息",
+      "index_in_section": 49,
+      "name": "医疗收费信息字段49",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-145",
+      "section": "医疗收费信息",
+      "index_in_section": 50,
+      "name": "医疗收费信息字段50",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-146",
+      "section": "医疗收费信息",
+      "index_in_section": 51,
+      "name": "医疗收费信息字段51",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-147",
+      "section": "医疗收费信息",
+      "index_in_section": 52,
+      "name": "医疗收费信息字段52",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-148",
+      "section": "医疗收费信息",
+      "index_in_section": 53,
+      "name": "医疗收费信息字段53",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-149",
+      "section": "医疗收费信息",
+      "index_in_section": 54,
+      "name": "医疗收费信息字段54",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-150",
+      "section": "医疗收费信息",
+      "index_in_section": 55,
+      "name": "医疗收费信息字段55",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-151",
+      "section": "医疗收费信息",
+      "index_in_section": 56,
+      "name": "医疗收费信息字段56",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-152",
+      "section": "医疗收费信息",
+      "index_in_section": 57,
+      "name": "医疗收费信息字段57",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-153",
+      "section": "医疗收费信息",
+      "index_in_section": 58,
+      "name": "医疗收费信息字段58",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-154",
+      "section": "医疗收费信息",
+      "index_in_section": 59,
+      "name": "医疗收费信息字段59",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-155",
+      "section": "医疗收费信息",
+      "index_in_section": 60,
+      "name": "医疗收费信息字段60",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-156",
+      "section": "医疗收费信息",
+      "index_in_section": 61,
+      "name": "医疗收费信息字段61",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-157",
+      "section": "医疗收费信息",
+      "index_in_section": 62,
+      "name": "医疗收费信息字段62",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-158",
+      "section": "医疗收费信息",
+      "index_in_section": 63,
+      "name": "医疗收费信息字段63",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-159",
+      "section": "医疗收费信息",
+      "index_in_section": 64,
+      "name": "医疗收费信息字段64",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-160",
+      "section": "医疗收费信息",
+      "index_in_section": 65,
+      "name": "医疗收费信息字段65",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-161",
+      "section": "医疗收费信息",
+      "index_in_section": 66,
+      "name": "医疗收费信息字段66",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-162",
+      "section": "医疗收费信息",
+      "index_in_section": 67,
+      "name": "医疗收费信息字段67",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-163",
+      "section": "医疗收费信息",
+      "index_in_section": 68,
+      "name": "医疗收费信息字段68",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-164",
+      "section": "医疗收费信息",
+      "index_in_section": 69,
+      "name": "医疗收费信息字段69",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-165",
+      "section": "医疗收费信息",
+      "index_in_section": 70,
+      "name": "医疗收费信息字段70",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-166",
+      "section": "医疗收费信息",
+      "index_in_section": 71,
+      "name": "医疗收费信息字段71",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-167",
+      "section": "医疗收费信息",
+      "index_in_section": 72,
+      "name": "医疗收费信息字段72",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-168",
+      "section": "医疗收费信息",
+      "index_in_section": 73,
+      "name": "医疗收费信息字段73",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-169",
+      "section": "医疗收费信息",
+      "index_in_section": 74,
+      "name": "医疗收费信息字段74",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-170",
+      "section": "医疗收费信息",
+      "index_in_section": 75,
+      "name": "医疗收费信息字段75",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-171",
+      "section": "医疗收费信息",
+      "index_in_section": 76,
+      "name": "医疗收费信息字段76",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-172",
+      "section": "医疗收费信息",
+      "index_in_section": 77,
+      "name": "医疗收费信息字段77",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-173",
+      "section": "医疗收费信息",
+      "index_in_section": 78,
+      "name": "医疗收费信息字段78",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-174",
+      "section": "医疗收费信息",
+      "index_in_section": 79,
+      "name": "医疗收费信息字段79",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-175",
+      "section": "医疗收费信息",
+      "index_in_section": 80,
+      "name": "医疗收费信息字段80",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-176",
+      "section": "医疗收费信息",
+      "index_in_section": 81,
+      "name": "医疗收费信息字段81",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-177",
+      "section": "医疗收费信息",
+      "index_in_section": 82,
+      "name": "医疗收费信息字段82",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-178",
+      "section": "医疗收费信息",
+      "index_in_section": 83,
+      "name": "医疗收费信息字段83",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-179",
+      "section": "医疗收费信息",
+      "index_in_section": 84,
+      "name": "医疗收费信息字段84",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-180",
+      "section": "医疗收费信息",
+      "index_in_section": 85,
+      "name": "医疗收费信息字段85",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-181",
+      "section": "医疗收费信息",
+      "index_in_section": 86,
+      "name": "医疗收费信息字段86",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-182",
+      "section": "医疗收费信息",
+      "index_in_section": 87,
+      "name": "医疗收费信息字段87",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-183",
+      "section": "医疗收费信息",
+      "index_in_section": 88,
+      "name": "医疗收费信息字段88",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-184",
+      "section": "医疗收费信息",
+      "index_in_section": 89,
+      "name": "医疗收费信息字段89",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-185",
+      "section": "医疗收费信息",
+      "index_in_section": 90,
+      "name": "医疗收费信息字段90",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-186",
+      "section": "医疗收费信息",
+      "index_in_section": 91,
+      "name": "医疗收费信息字段91",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-187",
+      "section": "医疗收费信息",
+      "index_in_section": 92,
+      "name": "医疗收费信息字段92",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-188",
+      "section": "医疗收费信息",
+      "index_in_section": 93,
+      "name": "医疗收费信息字段93",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-189",
+      "section": "医疗收费信息",
+      "index_in_section": 94,
+      "name": "医疗收费信息字段94",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-190",
+      "section": "医疗收费信息",
+      "index_in_section": 95,
+      "name": "医疗收费信息字段95",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-191",
+      "section": "医疗收费信息",
+      "index_in_section": 96,
+      "name": "医疗收费信息字段96",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-192",
+      "section": "医疗收费信息",
+      "index_in_section": 97,
+      "name": "医疗收费信息字段97",
+      "name_source": "derived_structure"
+    },
+    {
+      "field_id": "F-193",
+      "section": "医疗收费信息",
+      "index_in_section": 98,
+      "name": "医疗收费信息字段98",
+      "name_source": "derived_structure"
+    }
+  ],
+  "generated_at": "2026-12-15"
+}

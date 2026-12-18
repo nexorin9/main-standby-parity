@@ -1,0 +1,95 @@
+{
+  "total": 15,
+  "rules": [
+    {
+      "rule_id": "C-01",
+      "index": 1,
+      "title": "医保信息业务编码标准第1项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-02",
+      "index": 2,
+      "title": "医保信息业务编码标准第2项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-03",
+      "index": 3,
+      "title": "医保信息业务编码标准第3项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-04",
+      "index": 4,
+      "title": "医保信息业务编码标准第4项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-05",
+      "index": 5,
+      "title": "医保信息业务编码标准第5项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-06",
+      "index": 6,
+      "title": "医保信息业务编码标准第6项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-07",
+      "index": 7,
+      "title": "医保信息业务编码标准第7项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-08",
+      "index": 8,
+      "title": "医保信息业务编码标准第8项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-09",
+      "index": 9,
+      "title": "医保信息业务编码标准第9项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-10",
+      "index": 10,
+      "title": "医保信息业务编码标准第10项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-11",
+      "index": 11,
+      "title": "医保信息业务编码标准第11项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-12",
+      "index": 12,
+      "title": "医保信息业务编码标准第12项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-13",
+      "index": 13,
+      "title": "医保信息业务编码标准第13项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-14",
+      "index": 14,
+      "title": "医保信息业务编码标准第14项",
+      "source": "derived_structure"
+    },
+    {
+      "rule_id": "C-15",
+      "index": 15,
+      "title": "医保信息业务编码标准第15项",
+      "source": "derived_structure"
+    }
+  ]
+}

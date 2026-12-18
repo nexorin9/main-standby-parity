@@ -1,0 +1,13 @@
+批次号,差异项,主站值,灾备站值,归类,依据行号,条款号,影响面,责任系统,建议动作
+B-20261215-17075176,EMR-DOC::archive.retention.years（value_mismatch）,15,30,故意不同,主站L11/灾备站L12,R0-VALUE,未覆盖,信息科,核对两侧配置取值，按确认归类执行同步或留档说明
+B-20261215-17075176,HIS-CORE::emergency.mode（missing_on_main）,（空）,standby_only,故意不同,主站L?/灾备站L10,R0-MISSING,未覆盖,信息科,核对一侧是否漏投导出件；确认后补齐或下线该配置项
+B-20261215-17075176,HIS-CORE::fee.price.version（version_mismatch）,2024-1,2024-2,故意不同,主站L4/灾备站L4,R0-VERSION,医疗收费,财务科,确认当期生效版本，将落后一侧同步到生效版本
+B-20261215-17075176,HIS-CORE::prescription.audit.mode（value_mismatch）,pre,post,待确认,主站L5/灾备站L5,R0-VALUE,未覆盖,信息科,核对两侧配置取值，按确认归类执行同步或留档说明
+B-20261215-17075176,HIS-CORE::settlement.his.adapter.url（value_mismatch）,http://10.20.30.11:8080/settle,http://10.20.31.11:8080/settle,故意不同,主站L8/灾备站L8,R0-VALUE,未覆盖,信息科,核对两侧配置取值，按确认归类执行同步或留档说明
+B-20261215-17075176,INS-SETTLE::settle.endpoint（value_mismatch）,http://10.20.30.11:8080/settle,http://10.20.31.11:8080/settle,待确认,主站L15/灾备站L16,R0-VALUE,医保结算,医保办,核对两侧配置取值，按确认归类执行同步或留档说明
+B-20261215-17075176,INS-SETTLE::settle.field.count（value_mismatch）,193,190,待确认,主站L13/灾备站L14,R0-VALUE,医保结算,医保办,核对两侧配置取值，按确认归类执行同步或留档说明
+B-20261215-17075176,INS-SETTLE::settle.old.protocol（missing_on_main）,（空）,off,故意不同,主站L?/灾备站L19,R0-MISSING,医保结算,医保办,核对一侧是否漏投导出件；确认后补齐或下线该配置项
+B-20261215-17075176,INS-SETTLE::settle.service.password（credential_shared）,sha256:e458b8fbe398e4c2,sha256:e458b8fbe398e4c2,故意不同,主站L14/灾备站L15,R0-CREDENTIAL,医保结算,医保办,两侧凭据应保持独立，重新生成灾备站凭据指纹
+B-20261215-17075176,INS-SETTLE::settle.whitelist（value_mismatch）,10.20.30.0/24,10.20.31.0/24,待确认,主站L16/灾备站L17,R0-VALUE,医保结算,医保办,核对两侧配置取值，按确认归类执行同步或留档说明
+B-20261215-17075176,LIS-AUTO::analyzer.host（value_mismatch）,10.20.41.21,10.20.41.22,待确认,主站L19/灾备站L21,R0-VALUE,未覆盖,信息科,核对两侧配置取值，按确认归类执行同步或留档说明
+B-20261215-17075176,LIS-AUTO::report.push.target（missing_value）,（空）,http://10.20.31.11:8080/lis/report,故意不同,主站L21/灾备站L23,R0-EMPTY,医技检验,检验科,补填必填取值；确认为空需写明依据

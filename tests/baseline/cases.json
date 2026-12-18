@@ -1,0 +1,589 @@
+{
+  "total": 38,
+  "cases": [
+    {
+      "case_id": "qc-001",
+      "input": {
+        "出院诊断数": 2,
+        "主要诊断": "空"
+      },
+      "expect": {
+        "通过": false,
+        "校验": "主诊断唯一性",
+        "原因": "主诊断有且只有一个，否则校验不通过"
+      },
+      "basis": "结算清单质控硬校验 §4（宁德 DIP 质控通知，通用条目）",
+      "confidence": "official",
+      "origin_file": "settlement_qc_cases.json"
+    },
+    {
+      "case_id": "qc-002",
+      "input": {
+        "主要诊断": "急性阑尾炎",
+        "手术操作数": 3,
+        "主要手术操作": "空"
+      },
+      "expect": {
+        "通过": false,
+        "校验": "主手术操作唯一性",
+        "原因": "手术操作不为空时主手术操作有且只有一个"
+      },
+      "basis": "结算清单质控硬校验 §4",
+      "confidence": "official",
+      "origin_file": "settlement_qc_cases.json"
+    },
+    {
+      "case_id": "qc-003",
+      "input": {
+        "主要诊断": "急性阑尾炎",
+        "主要手术操作": "腹腔镜下阑尾切除术",
+        "离院方式": "2",
+        "拟接收机构名称": "空",
+        "拟接收机构代码": "空"
+      },
+      "expect": {
+        "通过": false,
+        "校验": "离院方式联动",
+        "原因": "离院方式为 2（转院）时拟接收机构名称与代码必有值"
+      },
+      "basis": "结算清单质控硬校验 §4",
+      "confidence": "official",
+      "origin_file": "settlement_qc_cases.json"
+    },
+    {
+      "case_id": "qc-004",
+      "input": {
+        "主要诊断": "社区获得性肺炎",
+        "入院时间": "2026-03-01",
+        "出院时间": "2026-03-10",
+        "某费用明细日期": "2026-03-15"
+      },
+      "expect": {
+        "通过": false,
+        "校验": "费用日期在住院期间",
+        "原因": "费用发生日期超出住院日期范围"
+      },
+      "basis": "智能审核规则条目 §4-6（负面清单）",
+      "confidence": "official",
+      "origin_file": "settlement_qc_cases.json"
+    },
+    {
+      "case_id": "qc-005",
+      "input": {
+        "诊断代码": "A09.9",
+        "代码格式": "3位类目+1位亚目+2位延拓码"
+      },
+      "expect": {
+        "通过": true,
+        "校验": "ICD-10 医保版结构",
+        "原因": "1 字母+2 数字类目 + 亚目 + 延拓码共 6 位结构合规"
+      },
+      "basis": "domain/dictionaries/医保编码规则_ICD与药品.md §1（医保发〔2019〕55号）",
+      "confidence": "official",
+      "origin_file": "settlement_qc_cases.json"
+    },
+    {
+      "case_id": "qc-006",
+      "input": {
+        "诊断代码": "J45",
+        "填报要求": "仅填代码不填名称"
+      },
+      "expect": {
+        "通过": false,
+        "校验": "名称与代码同时填报",
+        "原因": "填写疾病诊断、手术及操作项目时应当同时填写名称及代码"
+      },
+      "basis": "结算清单填报硬规则 §3-2",
+      "confidence": "official",
+      "origin_file": "settlement_qc_cases.json"
+    },
+    {
+      "case_id": "qc-007",
+      "input": {
+        "患者性别": "男",
+        "诊断": "子宫肌瘤"
+      },
+      "expect": {
+        "通过": false,
+        "校验": "诊断与性别匹配",
+        "原因": "生殖系统诊断按性别分流，男性出现女性专属诊断不符"
+      },
+      "basis": "CHS-DRG MDC 性别分流规则 + 编码业务校验三层 §5-3",
+      "confidence": "official",
+      "origin_file": "settlement_qc_cases.json"
+    },
+    {
+      "case_id": "qc-008",
+      "input": {
+        "住院医疗类型": "2（日间手术）",
+        "门诊慢特病诊疗信息": "已填",
+        "住院诊疗信息": "空"
+      },
+      "expect": {
+        "通过": true,
+        "校验": "分区互斥",
+        "原因": "日间手术走住院分区；门诊慢特病患者无需填报住院诊疗信息，反之亦然"
+      },
+      "basis": "填报硬规则 §3（门诊慢特病患者无需填报住院诊疗信息，住院患者无需填报门诊慢特病诊疗信息）",
+      "confidence": "official",
+      "origin_file": "settlement_qc_cases.json"
+    },
+    {
+      "case_id": "fraud-001",
+      "input": {
+        "场景": "患者因同一疾病 2026-03-01 出院，2026-03-03 同院同病种再入院，两次住院均未达出院标准"
+      },
+      "expect": {
+        "违规": "分解住院",
+        "依据条": "条例第38条第1项",
+        "判定": "同院短时间同病种非计划再入院"
+      },
+      "basis": "负面清单 §3.1 分解住院判定",
+      "confidence": "official",
+      "origin_file": "fraud_review_cases.json"
+    },
+    {
+      "case_id": "fraud-002",
+      "input": {
+        "场景": "患者转科治疗，科室从普外科转骨科，未重新办理出入院"
+      },
+      "expect": {
+        "违规": null,
+        "依据条": null,
+        "判定": "正常转科，不构成分解住院（重新办理出入院的转科才构成）"
+      },
+      "basis": "负面清单 §3.1 第1项（以转科形式重新办理出入院手续的才视为分解住院）",
+      "confidence": "official",
+      "origin_file": "fraud_review_cases.json"
+    },
+    {
+      "case_id": "fraud-003",
+      "input": {
+        "场景": "手术费中已包含术中用的常规器械，费用明细中另收「术中器械使用费」"
+      },
+      "expect": {
+        "违规": "重复收费",
+        "依据条": "条例第38条第3项",
+        "判定": "已收取某诊疗项目费用，再单独收取该项目内涵已包含的相关费用"
+      },
+      "basis": "负面清单 §3.3 重复收费定义",
+      "confidence": "official",
+      "origin_file": "fraud_review_cases.json"
+    },
+    {
+      "case_id": "fraud-004",
+      "input": {
+        "场景": "按日计费的监护项目收费 12 天，实际住院 9 天"
+      },
+      "expect": {
+        "违规": "超标准收费",
+        "依据条": "条例第38条第3项",
+        "判定": "按日计费项目收费数量大于实际住院天数"
+      },
+      "basis": "负面清单 §3.3 超标准收费表现形式",
+      "confidence": "official",
+      "origin_file": "fraud_review_cases.json"
+    },
+    {
+      "case_id": "fraud-005",
+      "input": {
+        "场景": "某检查项目收费 300 元包含 A+B 两个步骤，机构将 A、B 拆开分别收费合计 420 元"
+      },
+      "expect": {
+        "违规": "分解项目收费",
+        "依据条": "条例第38条第3项",
+        "判定": "将一个项目内涵、步骤分解为若干项目分别收费"
+      },
+      "basis": "负面清单 §3.3 分解项目收费定义",
+      "confidence": "official",
+      "origin_file": "fraud_review_cases.json"
+    },
+    {
+      "case_id": "fraud-006",
+      "input": {
+        "场景": "费用明细为「磁共振平扫（医保乙类）」，检查执行单实为不能报销的自费项目"
+      },
+      "expect": {
+        "违规": "串换项目",
+        "依据条": "条例第38条第4项",
+        "判定": "将不能报销项目变通为能报销项目上传并实现报销"
+      },
+      "basis": "负面清单 §3.4 第2项",
+      "confidence": "official",
+      "origin_file": "fraud_review_cases.json"
+    },
+    {
+      "case_id": "fraud-007",
+      "input": {
+        "场景": "费用清单记录 CT 检查 3 次，医嘱记录无 CT，检查执行记录无 CT"
+      },
+      "expect": {
+        "违规": "虚构医药服务项目",
+        "依据条": "条例第40条第3项（骗保）",
+        "判定": "费用清单记录与医嘱或实际使用情况不符"
+      },
+      "basis": "负面清单 §3.6 虚构医药服务项目常见表现",
+      "confidence": "official",
+      "origin_file": "fraud_review_cases.json"
+    },
+    {
+      "case_id": "fraud-008",
+      "input": {
+        "场景": "某药品目录备注「限二线治疗用药」，患者未经一线治疗直接使用该药并医保结算"
+      },
+      "expect": {
+        "违规": "超目录限定支付范围用药",
+        "依据条": "条例第38条第6项",
+        "判定": "违反限定适应症（条件）用药"
+      },
+      "basis": "负面清单 §06 超目录限定支付范围 + 智能审核规则 §4-2",
+      "confidence": "official",
+      "origin_file": "fraud_review_cases.json"
+    },
+    {
+      "case_id": "fraud-009",
+      "input": {
+        "场景": "某康复项目目录备注限「二级及以上医疗机构」，一一级医院上传该项目并医保结算"
+      },
+      "expect": {
+        "违规": "超目录限定支付范围",
+        "依据条": "条例第38条第6项",
+        "判定": "限定医院类型级别不符"
+      },
+      "basis": "智能审核规则 §4-3",
+      "confidence": "official",
+      "origin_file": "fraud_review_cases.json"
+    },
+    {
+      "case_id": "fraud-010",
+      "input": {
+        "场景": "参保患者住院期间每日离院回家，夜不在此，仅输液时回院"
+      },
+      "expect": {
+        "违规": "挂床住院",
+        "依据条": "条例第38条第1项",
+        "判定": "住院期间不在院接受治疗/回家休养"
+      },
+      "basis": "负面清单 §3.2 挂床住院判定",
+      "confidence": "official",
+      "origin_file": "fraud_review_cases.json"
+    },
+    {
+      "case_id": "rx-001",
+      "input": {
+        "处方类型": "门诊一般患者",
+        "药品类别": "麻醉药品注射剂",
+        "开具量": "3日量"
+      },
+      "expect": {
+        "拦截": true,
+        "规则": "门(急)诊一般患者麻醉药品注射剂每张处方为1次常用量，3日量超限"
+      },
+      "basis": "特殊药品处方量限 §3",
+      "confidence": "official",
+      "origin_file": "prescription_review_cases.json"
+    },
+    {
+      "case_id": "rx-002",
+      "input": {
+        "处方类型": "门诊癌症疼痛患者",
+        "药品类别": "麻醉药品控缓释制剂",
+        "开具量": "15日量"
+      },
+      "expect": {
+        "拦截": false,
+        "规则": "癌症疼痛患者控缓释制剂不超过15日常用量，合规"
+      },
+      "basis": "特殊药品处方量限 §3",
+      "confidence": "official",
+      "origin_file": "prescription_review_cases.json"
+    },
+    {
+      "case_id": "rx-003",
+      "input": {
+        "处方用法用量": "遵医嘱",
+        "药品": "阿莫西林胶囊"
+      },
+      "expect": {
+        "拦截": true,
+        "规则": "规范性审核：用法用量表述须清楚，不得用「遵医嘱」含糊字句"
+      },
+      "basis": "审核三层次 §1-2",
+      "confidence": "official",
+      "origin_file": "prescription_review_cases.json"
+    },
+    {
+      "case_id": "rx-004",
+      "input": {
+        "药品": "青霉素类注射剂",
+        "皮试结果": "未注明"
+      },
+      "expect": {
+        "拦截": true,
+        "规则": "适宜性审核第1项：规定必须做皮试的药品，未注明过敏试验及结果判定"
+      },
+      "basis": "适宜性审核七项 §1-3",
+      "confidence": "official",
+      "origin_file": "prescription_review_cases.json"
+    },
+    {
+      "case_id": "rx-005",
+      "input": {
+        "处方1": "氨氯地平 5mg qd（今日）",
+        "处方2": "氨氯地平 5mg qd（同日另开）",
+        "同一患者": true
+      },
+      "expect": {
+        "拦截": true,
+        "规则": "适宜性审核第5项：重复给药现象"
+      },
+      "basis": "适宜性审核七项 §1-3",
+      "confidence": "official",
+      "origin_file": "prescription_review_cases.json"
+    },
+    {
+      "case_id": "rx-006",
+      "input": {
+        "处方类型": "门诊一般患者",
+        "药品类别": "第二类精神药品",
+        "开具量": "7日常用量",
+        "理由": "无延长说明"
+      },
+      "expect": {
+        "拦截": false,
+        "规则": "精二药品一般不超过7日常用量，合规"
+      },
+      "basis": "特殊药品处方量限 §3",
+      "confidence": "official",
+      "origin_file": "prescription_review_cases.json"
+    },
+    {
+      "case_id": "rx-007",
+      "input": {
+        "处方类型": "门诊一般患者",
+        "药品类别": "第二类精神药品",
+        "开具量": "14日常用量",
+        "理由": "未注明"
+      },
+      "expect": {
+        "拦截": true,
+        "规则": "精二超过7日常用量且延长未注明理由"
+      },
+      "basis": "特殊药品处方量限 §3",
+      "confidence": "official",
+      "origin_file": "prescription_review_cases.json"
+    },
+    {
+      "case_id": "rx-008",
+      "input": {
+        "临床诊断": "高血压",
+        "处方药品": "硝酸甘油片含服（用于降压）",
+        "年龄": 65,
+        "医师权限": "普通处方权"
+      },
+      "expect": {
+        "拦截": true,
+        "规则": "适宜性审核第2项：处方用药与临床诊断的相符性存疑须人工复核（硝酸甘油适应症为心绞痛，若以降压为目的属不相符）"
+      },
+      "basis": "适宜性审核七项 §1-3；此案例演示「系统筛出转人工」流程",
+      "confidence": "regional",
+      "备注": "硝酸甘油实际临床亦用于控制性降压，属临床判断场景，演示适宜性审核须人工复核的设计",
+      "origin_file": "prescription_review_cases.json"
+    },
+    {
+      "case_id": "rx-009",
+      "input": {
+        "医师": "张三",
+        "超常处方次数": 4,
+        "正当理由": "无"
+      },
+      "expect": {
+        "拦截": true,
+        "规则": "超常处方3次以上且无正当理由应提出警告并限制处方权"
+      },
+      "basis": "处方管理办法 §45（处方审核规范 §3 尾段）",
+      "confidence": "official",
+      "origin_file": "prescription_review_cases.json"
+    },
+    {
+      "case_id": "rx-010",
+      "input": {
+        "处方类型": "住院患者",
+        "药品类别": "麻醉药品",
+        "开具方式": "逐日开具",
+        "开具量": "1日常用量"
+      },
+      "expect": {
+        "拦截": false,
+        "规则": "住院患者麻醉药品逐日开具为1日常用量，合规"
+      },
+      "basis": "特殊药品处方量限 §3",
+      "confidence": "official",
+      "origin_file": "prescription_review_cases.json"
+    },
+    {
+      "case_id": "drg-001",
+      "input": {
+        "主诊断": "急性阑尾炎",
+        "主要操作": "腹腔镜下阑尾切除术",
+        "年龄": 34
+      },
+      "expect": {
+        "MDC": "MDCG",
+        "类型": "外科",
+        "理由": "消化系统疾病 + 手术室手术"
+      },
+      "basis": "26 个 MDC 表；ADRG 按治疗方式分外科/操作/内科三类",
+      "confidence": "official",
+      "origin_file": "drg_mdc_cases.json"
+    },
+    {
+      "case_id": "drg-002",
+      "input": {
+        "主诊断": "社区获得性肺炎",
+        "主要操作": null,
+        "年龄": 45,
+        "呼吸机使用": "无"
+      },
+      "expect": {
+        "MDC": "MDCE",
+        "类型": "内科",
+        "理由": "呼吸系统 + 无手术操作"
+      },
+      "basis": "26 个 MDC 表；无手术入内科组",
+      "confidence": "official",
+      "origin_file": "drg_mdc_cases.json"
+    },
+    {
+      "case_id": "drg-003",
+      "input": {
+        "主诊断": "先天性心脏病",
+        "主要操作": "心脏移植",
+        "年龄": 12
+      },
+      "expect": {
+        "MDC": "MDCA",
+        "类型": "先期分组",
+        "理由": "器官移植直接先进期分组，不按主诊断进循环 MDCF"
+      },
+      "basis": "先期分组：器官移植 → MDCA",
+      "confidence": "official",
+      "origin_file": "drg_mdc_cases.json"
+    },
+    {
+      "case_id": "drg-004",
+      "input": {
+        "主诊断": "慢性阻塞性肺病急性加重",
+        "主要操作": "气管插管",
+        "呼吸机使用": "超96小时"
+      },
+      "expect": {
+        "MDC": "MDCA",
+        "类型": "先期分组",
+        "理由": "呼吸机使用超过 96 小时先期分组，即使主诊断属呼吸系统"
+      },
+      "basis": "先期分组：呼吸机 >96h → MDCA",
+      "confidence": "official",
+      "origin_file": "drg_mdc_cases.json"
+    },
+    {
+      "case_id": "drg-005",
+      "input": {
+        "主诊断": "新生儿肺炎",
+        "年龄": 0,
+        "年龄单位": "天",
+        "出生": 12
+      },
+      "expect": {
+        "MDC": "MDCP",
+        "类型": "先期分组",
+        "理由": "年龄 < 29 天先期分组至新生儿组"
+      },
+      "basis": "先期分组：年龄 <29 天 → MDCP",
+      "confidence": "official",
+      "origin_file": "drg_mdc_cases.json"
+    },
+    {
+      "case_id": "drg-006",
+      "input": {
+        "主诊断": "HIV 感染伴发热",
+        "主要操作": null
+      },
+      "expect": {
+        "MDC": "MDCY",
+        "类型": "先期分组",
+        "理由": "主要诊断或其他诊断为 HIV 先期分组"
+      },
+      "basis": "先期分组：HIV → MDCY",
+      "confidence": "official",
+      "origin_file": "drg_mdc_cases.json"
+    },
+    {
+      "case_id": "drg-007",
+      "input": {
+        "主诊断": "多发性创伤（多发骨折+腹腔出血）",
+        "主要操作": "剖腹探查"
+      },
+      "expect": {
+        "MDC": "MDCZ",
+        "类型": "先期分组",
+        "理由": "多发严重创伤先期分组"
+      },
+      "basis": "先期分组：严重创伤 → MDCZ",
+      "confidence": "official",
+      "origin_file": "drg_mdc_cases.json"
+    },
+    {
+      "case_id": "drg-008",
+      "input": {
+        "主诊断": "子宫肌瘤",
+        "主要操作": "经腹全子宫切除术",
+        "性别": "女",
+        "年龄": 48
+      },
+      "expect": {
+        "MDC": "MDCN",
+        "类型": "外科",
+        "理由": "女性生殖系统 + 手术室手术；生殖系统诊断按性别分流 MDCN/MDCM"
+      },
+      "basis": "26 个 MDC 表 + 性别分流规则",
+      "confidence": "official",
+      "origin_file": "drg_mdc_cases.json"
+    },
+    {
+      "case_id": "drg-009",
+      "input": {
+        "主诊断": "2型糖尿病",
+        "主要操作": null,
+        "年龄": 60
+      },
+      "expect": {
+        "MDC": "MDCK",
+        "类型": "内科",
+        "理由": "内分泌、营养、代谢疾病，无操作入内科组"
+      },
+      "basis": "26 个 MDC 表",
+      "confidence": "official",
+      "origin_file": "drg_mdc_cases.json"
+    },
+    {
+      "case_id": "drg-010",
+      "input": {
+        "主诊断": "胆囊结石伴慢性胆囊炎",
+        "主要操作": "腹腔镜胆囊切除术",
+        "年龄": 52,
+        "其他诊断": [
+          "高血压"
+        ]
+      },
+      "expect": {
+        "MDC": "MDCH",
+        "类型": "外科",
+        "理由": "肝胆胰系统 + 手术；高血压为一般 CC 不改变大类"
+      },
+      "basis": "26 个 MDC 表；CC 影响细分档不影响 MDC",
+      "confidence": "official",
+      "origin_file": "drg_mdc_cases.json"
+    }
+  ]
+}

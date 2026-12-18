@@ -1,0 +1,18 @@
+
+> main-standby-parity@0.1.0 doctor
+> node src/cli/doctor.ts
+
+(node:92146) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+OK   运行时              Node 22.23.4 ≥ 22，支持 node:sqlite 与 TypeScript 类型擦除
+FAIL 凭据位              缺失 MODEL_BASE_URL、MODEL_API_KEY、MODEL_NAME、ITSM_BASE_URL、ITSM_TOKEN
+     处置：按 .env.example 注入环境变量；值不进日志
+-    厂商配置台凭据          未启用厂商取数形态
+FAIL 投递目录             ./dr-inbox 不可读：ENOENT: no such file or directory, stat './dr-inbox'
+     处置：确认目录存在且运行账号有读权限；对照 config/local.example.json
+OK   SQLite 台账        /var/folders/31/5w10zmkx4pl1mvh3408gj01h0000gn/T/msp-doctor-iiQstf/state.db 临时库可建表可查询（正式库由 MSP_STATE_DIR 指定）
+FAIL 模型端点握手           模型网关配置缺失：MODEL_BASE_URL、MODEL_API_KEY、MODEL_NAME（请检查 .env 与环境变量注入）
+     处置：补齐 MODEL_* 配置；模型不可达时本产品会拒判转人工，不会伪造结论
+-    厂商配置台连通          未启用厂商取数形态
+
+共 7 项：通过 2 · 跳过 2 · 失败 3

@@ -1,0 +1,10 @@
+
+> main-standby-parity@0.1.0 replay
+> node src/cli/replay.ts --main tests/fixtures/export-main.xlsx --standby tests/fixtures/export-standby.xlsx --out-dir out
+
+{"level":"info","code":"I_REPLAY_START","detail":"开始重放：tests/fixtures/export-main.xlsx ↔ tests/fixtures/export-standby.xlsx"}
+(node:92082) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"level":"info","code":"I_REPLAY_COMPARE","detail":"对拍完成","batch_ref":"B-20261215-17075176","diff_count":12,"summary":{"total":12,"completed":12,"failed":0,"pending":0},"rule_set_version":"v2024-1"}
+{"level":"info","code":"I_REPLAY_EXPORT","detail":"产物已落盘","outputs":{"batchJson":"out/B-20261215-17075176/batch.json","diffsCsv":"out/B-20261215-17075176/diffs.csv","payloadJson":"out/B-20261215-17075176/payload.json","conclusionTxt":"out/B-20261215-17075176/conclusion.txt"}}
+{"level":"info","code":"I_REPLAY_DONE","detail":"仍有 12 条未确认差异，需人工归类后再评审切换","status":"done"}

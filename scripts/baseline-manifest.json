@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-15",
+  "entries": [
+    {
+      "key": "settlement",
+      "path": "tests/baseline/settlement-fields.json",
+      "sha256": "0e2193e387969a47c0434ad8e2b57121e52e0b81f078ed0fce7143b1d72faf6d",
+      "bytes": 36319,
+      "offline_fallback": true
+    },
+    {
+      "key": "settlement:source",
+      "path": "settlement",
+      "sha256": "0ae28ab47ccd7954dfab8ded1130d89a6bf8514d0e999eef8b0e414425b6d063",
+      "bytes": 3410,
+      "offline_fallback": true
+    },
+    {
+      "key": "codeRules",
+      "path": "tests/baseline/code-rules.json",
+      "sha256": "6310e1bf4c8751dbcf588c8d58077684d8953509f9ad4633c4202086334940b9",
+      "bytes": 2267,
+      "offline_fallback": true
+    },
+    {
+      "key": "codeRules:source",
+      "path": "codeRules",
+      "sha256": "e7c011b97ac718da02b35047af3ce4ee44918834f3e3f27eb3e0c666427a7ee8",
+      "bytes": 2893,
+      "offline_fallback": true
+    },
+    {
+      "key": "cases",
+      "path": "tests/baseline/cases.json",
+      "sha256": "ffa2d3118cfb01a35d466e114eae6a2abc6be9e6eb4b5620fdea97a1f946f0f2",
+      "bytes": 19143,
+      "offline_fallback": true
+    },
+    {
+      "key": "cases:source",
+      "path": "cases",
+      "sha256": "8a763640f2cf8da63b17f6db6604a7c5383f63a8159f1e5549bbe2de3a89c5dd",
+      "bytes": 14335,
+      "offline_fallback": true
+    }
+  ]
+}

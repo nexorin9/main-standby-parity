@@ -1,0 +1,38 @@
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+coverage/
+target/
+*.tsbuildinfo
+
+# 运行时数据与日志
+logs/
+data/
+tmp/
+temp/
+.cache/
+out/
+*.log
+*.tmp
+*.temp
+*.pyc
+
+# 工具缓存
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 环境与密钥（.env.example 是模板，入库）
+.env
+.env.local
+.env.*.local
+
+# round 元数据，不进项目仓库
+score.json
+
+# 编辑器
+.DS_Store
+.idea/
+.vscode/
